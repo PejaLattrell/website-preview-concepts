@@ -3,24 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website preview concepts</title>
+<title>Website preview concepts for local service businesses</title>
+<meta name="description" content="Two concept landing pages for local service businesses: a mobile mechanic and a tree service.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f6f1ea;color:#13202e}
-main{max-width:640px;margin:0 auto;padding:48px 20px}
-h1{font-size:30px;margin:0 0 8px}
-p{margin:0 0 20px;color:#4a5866}
-a.card{display:block;background:#fff;border:1px solid #e4dccf;border-radius:14px;padding:18px;margin-bottom:14px;text-decoration:none;color:inherit}
-a.card:hover{border-color:#ff6a1a}
-a.card strong{display:block;font-size:19px}
-small{color:#6b7886}
+:root{--ink:#16181B;--muted:#5E646B;--line:#DCDDD8;--bg:#F3F3F0;--card:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid #2F6BFF;outline-offset:4px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{padding:28px 0 0;display:flex;justify-content:space-between;gap:16px;font-weight:600}
+header a{text-decoration:none;color:var(--muted)}
+header a:hover{color:var(--ink)}
+.intro{padding:64px 0 44px;max-width:40em}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.025em;margin:0;font-weight:800;text-wrap:balance}
+.intro p{color:var(--muted);font-size:19px;margin:18px 0 0}
+.work{display:grid;gap:44px;padding-bottom:64px}
+.item{display:block;text-decoration:none}
+.shot{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;aspect-ratio:16/10;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.item:hover .shot{transform:translateY(-4px);box-shadow:0 18px 40px rgba(22,24,27,.14)}
+.item h2{font-size:26px;letter-spacing:-.01em;margin:18px 0 6px}
+.item p{margin:0 0 6px;color:var(--muted);max-width:34em}
+.item .open{display:inline-block;margin-top:8px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.notes{border-top:1px solid var(--line);padding:30px 0 48px;display:grid;gap:22px;color:var(--muted);font-size:16px}
+.notes h3{color:var(--ink);font-size:17px;margin:0 0 4px}
+.notes p{margin:0}
+@media (min-width:860px){
+  .work{grid-template-columns:1fr 1fr;gap:36px}
+  .notes{grid-template-columns:repeat(3,1fr);gap:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Website preview concepts</h1>
-  <p>Two sample landing pages for fictional local-service businesses. Concept work, not client sites. Photos are placeholders.</p>
-  <a class="card" href="mobile-mechanic-preview/"><strong>Mobile mechanic</strong><small>Ridgeline Mobile Mechanic (fictional). Tap-to-call first, sticky call bar on phones.</small></a>
-  <a class="card" href="tree-service-preview/"><strong>Tree service</strong><small>Oakhaven Tree Care (fictional). Trust bar under the hero and a storm-emergency box.</small></a>
-</main>
+<div class="wrap">
+  <header><span>Peja Lattrell Escares</span><a href="https://pejalattrell.online">pejalattrell.online</a></header>
+
+  <section class="intro">
+    <h1>Website previews for local service businesses</h1>
+    <p>Two concept landing pages, each built around the one thing its visitor needs to do. Both businesses are fictional. Prices, phone numbers and reviews are placeholders.</p>
+  </section>
+
+  <main class="work">
+    <a class="item" href="mobile-mechanic-preview/">
+      <div class="shot"><img src="img/mobile-mechanic-preview.jpg" alt="Ridgeline Mobile Mechanic preview: dark hero with a yellow call button and a street map showing the van parked in a driveway" width="960" height="600"></div>
+      <h2>Ridgeline Mobile Mechanic</h2>
+      <p>Gets a stressed driver to call in the first screen. On load, the van drives across the map to your driveway. Pick a repair and the price rolls over like an odometer.</p>
+      <span class="open">Open the preview</span>
+    </a>
+    <a class="item" href="tree-service-preview/">
+      <div class="shot"><img src="img/tree-service-preview.jpg" alt="Oakhaven Tree Care preview: a large slab headline beside an illustrated cross-section of a tree trunk" width="960" height="600"></div>
+      <h2>Oakhaven Tree Care</h2>
+      <p>Builds trust before the call. The trunk's growth rings draw outward on load. A tree checker turns the signs you tap into a plain answer on how soon to call.</p>
+      <span class="open">Open the preview</span>
+    </a>
+  </main>
+
+  <section class="notes">
+    <div><h3>Built for phones first</h3><p>Call buttons sit in the first screen, and a call bar stays at the bottom on phones. Checked at 390px and 1280px wide.</p></div>
+    <div><h3>Motion with a job</h3><p>One load animation per page, tied to the business's promise. Everything else moves only when the visitor taps. Reduced-motion settings are respected.</p></div>
+    <div><h3>Ready to hand off</h3><p>Single-file HTML and CSS with real section structure, so a WordPress developer can rebuild the approved version quickly.</p></div>
+  </section>
+</div>
 </body>
 </html>

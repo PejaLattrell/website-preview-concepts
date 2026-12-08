@@ -3,129 +3,441 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ridgeline Mobile Mechanic | We Come to Your Driveway (concept preview)</title>
+<title>Ridgeline Mobile Mechanic | Car repair in your driveway, Austin TX (concept preview)</title>
+<meta name="description" content="Concept preview: a mobile mechanic in Austin, TX who fixes brakes, batteries and check-engine lights in your driveway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0f2238;--ink:#13202e;--orange:#ff6a1a;--orange-d:#d94e00;--sand:#f6f1ea;--line:#e4dccf}
+:root{
+  --asphalt:#24282D; --road:#1A1D21; --block:#2C3136; --house:#3B4148;
+  --signal:#FFC23D; --signal-d:#E8A800;
+  --concrete:#E7E8E4; --paper:#F7F7F4; --ink:#1B1F23; --muted:#596068; --line:#D2D5D0;
+  --go:#3FBF7F;
+}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.6 "Barlow",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:"Barlow Condensed","Barlow",sans-serif;font-weight:700;margin:0;letter-spacing:0}
+h1,h2{text-wrap:balance}
 a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.topbar{background:var(--navy);color:#fff;font-size:14px;padding:8px 0;text-align:center}
-.hero{background:var(--navy);color:#fff;padding:28px 0 0;overflow:hidden}
-.hero .wrap{display:grid;gap:22px}
-.badge{display:inline-block;background:rgba(255,255,255,.12);border-radius:99px;padding:5px 12px;font-size:14px}
-h1{font-size:clamp(32px,7vw,54px);line-height:1.08;margin:12px 0 10px;letter-spacing:-.02em}
-.lede{font-size:19px;color:#d6e0ea;margin:0 0 18px;max-width:34em}
-.call{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--orange);color:#fff;text-decoration:none;font-weight:800;font-size:21px;padding:18px 22px;border-radius:14px;box-shadow:0 8px 20px rgba(255,106,26,.35)}
-.call:hover{background:var(--orange-d)}
-.sub{font-size:14px;color:#aebccb;margin:10px 0 0}
-.photo{position:relative;border-radius:18px 18px 0 0;min-height:230px;background:linear-gradient(180deg,#27425f 0%,#3b5b7d 55%,#8a8f94 55%,#6f7478 100%)}
-.photo svg{position:absolute;inset:0;width:100%;height:100%}
-.photo .cap{position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:4px 9px;border-radius:6px}
-.strip{background:var(--sand);border-bottom:1px solid var(--line)}
-.strip ul{list-style:none;margin:0;padding:16px 0;display:grid;gap:8px;font-weight:600}
-.strip li:before{content:"\2713";color:var(--orange-d);margin-right:8px;font-weight:800}
-section{padding:44px 0}
-h2{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
-.muted{color:#5a6877;margin:0 0 22px}
-.cards{display:grid;gap:14px}
-.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
-.card h3{margin:0 0 4px;font-size:19px}
-.card p{margin:0;color:#4a5866;font-size:16px}
-.price{font-weight:700;color:var(--orange-d);margin-top:8px!important}
-.steps{counter-reset:s;display:grid;gap:14px;padding:0;list-style:none}
-.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
-.steps li:before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
-.quote{background:var(--sand);border-radius:16px;padding:22px}
-.quote p{margin:0 0 8px;font-size:19px}
-.quote small{color:#5a6877}
-.cta{background:var(--navy);color:#fff;text-align:center}
-.cta h2{color:#fff}
-.cta .call{max-width:420px;margin:16px auto 0}
-footer{padding:22px 0 90px;font-size:14px;color:#5a6877;text-align:center}
-.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;z-index:5}
-.sticky .call{font-size:19px;padding:14px}
-@media(min-width:760px){
-  .hero .wrap{grid-template-columns:1.05fr 1fr;align-items:end}
-  .photo{min-height:380px}
-  .strip ul{grid-template-columns:repeat(3,1fr)}
-  .cards{grid-template-columns:repeat(3,1fr)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.notice{background:var(--concrete);color:var(--muted);font-size:13px;text-align:center;padding:6px 12px}
+
+/* header */
+.top{background:var(--asphalt);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 24px/1 "Barlow Condensed",sans-serif}
+.brand svg{flex:none}
+.brand span{color:#AEB5BC;font-weight:600}
+.top-call{color:var(--signal);font-weight:700;text-decoration:none;font-size:17px;white-space:nowrap}
+@media (max-width:520px){.brand span{display:none}}
+
+/* hero */
+.hero{background:var(--asphalt);color:#fff;padding:26px 0 56px}
+.hero .wrap{display:grid;gap:34px}
+.hero h1{font-size:clamp(46px,10vw,88px);line-height:.94}
+.lede{font-size:19px;color:#C7CDD3;max-width:31em;margin:18px 0 26px}
+.call{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--signal);color:var(--asphalt);text-decoration:none;
+  font:700 24px/1 "Barlow Condensed",sans-serif;padding:18px 26px;border-radius:10px;transition:background .15s,transform .1s}
+.call:hover{background:var(--signal-d)}
+.call:active{transform:translateY(1px)}
+.call svg{flex:none}
+.hours{font-size:15px;color:#9BA3AB;margin:12px 0 0}
+
+/* map */
+.map{position:relative;border-radius:18px;overflow:hidden;background:var(--road);border:1px solid #3A4047;aspect-ratio:520/420}
+.map svg{display:block;width:100%;height:100%}
+.eta{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:8px 16px 8px 12px;font-weight:600;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.eta .dot{width:10px;height:10px;border-radius:50%;background:var(--signal-d);flex:none;transition:background .3s}
+.eta b{font:700 18px/1 "Barlow Condensed",sans-serif;min-width:3.4ch;text-align:right}
+.eta.arrived .dot{background:var(--go)}
+.eta.arrived b{display:none}
+.map-note{position:absolute;left:12px;bottom:12px;font-size:13px;color:#D6DADE;background:rgba(26,29,33,.88);padding:4px 10px;border-radius:6px}
+
+/* promise strip */
+.promise{background:var(--signal);color:var(--asphalt)}
+.promise ul{list-style:none;margin:0;padding:18px 0;display:grid;gap:10px;font-weight:700;font-size:17px}
+.promise li{display:flex;align-items:center;gap:10px}
+
+section{padding:68px 0}
+.sec-head{max-width:36em;margin-bottom:30px}
+.sec-head h2{font-size:clamp(34px,6vw,52px);line-height:1}
+.sec-head p{color:var(--muted);margin:10px 0 0}
+
+/* price picker */
+.picker{display:grid;gap:22px}
+.jobs{display:grid;gap:10px;align-content:start}
+.job{appearance:none;font:600 18px/1.2 "Barlow",sans-serif;text-align:left;color:var(--ink);background:#fff;border:2px solid var(--line);
+  border-radius:12px;padding:15px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s,border-color .2s,color .2s}
+.job:hover{border-color:#9AA1A8}
+.job[aria-checked="true"]{background:var(--asphalt);border-color:var(--asphalt);color:#fff}
+.job small{font-weight:500;color:var(--muted);font-size:15px;transition:color .2s}
+.job[aria-checked="true"] small{color:var(--signal)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+.panel h3{font-size:30px;line-height:1.05}
+.price{display:flex;align-items:flex-end;gap:12px;margin:16px 0 8px;flex-wrap:wrap}
+.price .from{font-weight:600;color:var(--muted);padding-bottom:12px}
+.odo{display:flex;font:700 92px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--asphalt)}
+.odo .cur{padding-right:2px}
+.slot{height:1em;overflow:hidden;max-width:1em;transition:max-width .35s ease,opacity .35s ease}
+.slot.off{max-width:0;opacity:0}
+.strip{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.strip span{height:1em}
+.price .unit{font-weight:600;color:var(--muted);padding-bottom:12px}
+.time{display:flex;align-items:center;gap:8px;font-weight:600;margin:0 0 16px}
+.incl{list-style:none;margin:0 0 22px;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.incl li{display:flex;gap:10px;align-items:flex-start}
+.incl svg{flex:none;margin-top:4px}
+.panel .call{font-size:21px;padding:15px 22px}
+
+/* steps */
+.steps-sec{background:var(--concrete)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:26px;position:relative}
+.steps li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
+.shield{width:48px;height:48px;border-radius:9px;background:var(--asphalt);color:var(--signal);display:grid;place-items:center;
+  font:700 28px/1 "Barlow Condensed",sans-serif;position:relative;z-index:1}
+.steps h3{font-size:26px;line-height:1.1;margin-top:2px}
+.steps p{margin:6px 0 0;color:var(--muted)}
+
+/* proof */
+.proof{display:grid;gap:34px}
+blockquote{margin:0;font-size:clamp(22px,3vw,28px);line-height:1.35;font-weight:500}
+.sample{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
+.area h3{font-size:26px;margin-bottom:12px}
+.towns{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.towns li{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+
+/* final cta */
+.final{background:var(--asphalt);color:#fff}
+.final .wrap{display:grid;gap:22px;align-items:center}
+.final h2{font-size:clamp(36px,6vw,60px);line-height:.98;max-width:13ch}
+.final .btns{display:flex;flex-wrap:wrap;gap:12px}
+.ghost{display:inline-flex;align-items:center;justify-content:center;border:2px solid #59616A;color:#fff;text-decoration:none;border-radius:10px;
+  padding:16px 24px;font:700 22px/1 "Barlow Condensed",sans-serif;transition:border-color .15s}
+.ghost:hover{border-color:#fff}
+
+footer{padding:26px 0 110px;font-size:14px;color:var(--muted);text-align:center}
+
+/* sticky mobile bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--asphalt);padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:2fr 1fr;gap:10px;box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+.sticky .call{font-size:21px;padding:15px 10px}
+.sticky .ghost{font-size:20px;padding:13px 10px}
+
+@media (min-width:860px){
+  .hero{padding:44px 0 76px}
+  .hero .wrap{grid-template-columns:1fr 1.02fr;align-items:center;gap:56px}
+  .promise ul{grid-template-columns:repeat(3,1fr)}
+  .picker{grid-template-columns:.85fr 1.15fr;gap:30px}
+  .steps{grid-template-columns:repeat(3,1fr);gap:34px}
+  .steps:before{content:"";position:absolute;left:24px;right:calc((100% - 68px) / 3);top:23px;border-top:3px dashed var(--signal-d)}
+  .steps li{grid-template-columns:1fr;gap:14px}
+  .proof{grid-template-columns:1.3fr 1fr;gap:64px;align-items:start}
+  .final .wrap{grid-template-columns:1fr auto}
   .sticky{display:none}
-  footer{padding-bottom:28px}
+  footer{padding-bottom:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 <body>
-<div class="topbar">Concept preview for a fictional business &middot; sample project, not a live site</div>
+<div class="notice">Concept preview for a fictional business. Sample project, not a live site.</div>
 
-<header class="hero">
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1.5c-4.7 0-8.5 3.6-8.5 8.2 0 6 8.5 14.8 8.5 14.8s8.5-8.8 8.5-14.8c0-4.6-3.8-8.2-8.5-8.2z" fill="#FFC23D"/><circle cx="13" cy="9.8" r="3.4" fill="#24282D"/></svg>
+    Ridgeline <span>Mobile Mechanic</span>
+  </a>
+  <a class="top-call" href="tel:+15125550142">(512) 555-0142</a>
+</div></header>
+
+<main>
+<section class="hero">
   <div class="wrap">
     <div>
-      <span class="badge">Mobile mechanic &middot; Austin, TX &amp; surrounding areas</span>
-      <h1>Your car fixed in your driveway. No tow, no waiting room.</h1>
-      <p class="lede">ASE-certified mechanic with a fully stocked van. Brakes, batteries, starters and more, done at home or at work, usually the same day.</p>
-      <a class="call" href="tel:+15125550142">&#9742; Call or text (512) 555-0142</a>
-      <p class="sub">Open 7 days, 7am to 8pm. Free quote in under 10 minutes.</p>
+      <h1>Your car, fixed in your driveway.</h1>
+      <p class="lede">An ASE-certified mechanic with a fully stocked van. Brakes, batteries, starters and check-engine lights, fixed at home or at work across Austin, usually the same day.</p>
+      <a class="call" href="tel:+15125550142">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        Call or text (512) 555-0142
+      </a>
+      <p class="hours">Open 7 days, 7am to 8pm. Text a photo of the problem and get a price in about 10 minutes.</p>
     </div>
-    <div class="photo" role="img" aria-label="Mechanic replacing brake pads on a car in a driveway">
-      <svg viewBox="-30 0 460 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <rect x="-30" y="150" width="460" height="110" fill="#7b8085"/>
-        <rect x="-30" y="146" width="460" height="6" fill="#9aa0a6"/>
-        <g transform="translate(200 260) scale(.8) translate(-200 -260)"><path d="M40 168 q10-38 52-44 l62-8 q28-4 52 12 l40 6 q26 6 30 30 v14 h-250z" fill="#d94e00"/>
-        <path d="M110 124 l44-4 q18 2 30 16 h-84z" fill="#cfe6f5" opacity=".9"/>
-        <circle cx="105" cy="186" r="26" fill="#1b1f24"/><circle cx="105" cy="186" r="12" fill="#b9c0c7"/>
-        <circle cx="240" cy="186" r="26" fill="#1b1f24"/><circle cx="240" cy="186" r="12" fill="#b9c0c7"/>
-        <rect x="285" y="120" width="70" height="66" rx="6" fill="#f2f2f2"/>
-        <rect x="292" y="130" width="56" height="8" rx="3" fill="#ff6a1a"/>
-        <rect x="292" y="146" width="40" height="6" rx="3" fill="#cfd5db"/>
-        <circle cx="350" cy="206" r="14" fill="#1b1f24"/><circle cx="296" cy="206" r="14" fill="#1b1f24"/></g>
+    <div class="map" role="img" aria-label="Map of the mechanic's van driving through the neighborhood and parking in a customer's driveway">
+      <svg viewBox="0 0 520 420" aria-hidden="true" focusable="false">
+      <rect width="520" height="420" fill="#1A1D21"/>
+      <rect x="4" y="4" width="72" height="62" rx="6" fill="#2C3136"/>
+      <rect x="12" y="12" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="12" y="40" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="46" y="12" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="46" y="40" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="4" y="94" width="72" height="112" rx="6" fill="#2C3136"/>
+      <rect x="12" y="102" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="12" y="180" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="46" y="102" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="46" y="180" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="4" y="234" width="72" height="112" rx="6" fill="#2C3136"/>
+      <rect x="12" y="242" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="12" y="320" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="44" y="242" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="44" y="320" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="4" y="374" width="72" height="42" rx="6" fill="#2C3136"/>
+      <rect x="12" y="386" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="104" y="4" width="142" height="62" rx="6" fill="#2C3136"/>
+      <rect x="112" y="12" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="112" y="40" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="144" y="12" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="144" y="40" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="178" y="12" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="178" y="40" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="216" y="12" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="216" y="40" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="104" y="94" width="142" height="112" rx="6" fill="#2C3136"/>
+      <rect x="112" y="102" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="112" y="180" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="150" y="102" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="150" y="180" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="182" y="102" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="182" y="180" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="214" y="102" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="214" y="180" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="104" y="234" width="142" height="112" rx="6" fill="#2C3136"/>
+      <rect x="112" y="242" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="112" y="320" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="146" y="242" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="146" y="320" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="180" y="242" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="180" y="320" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="212" y="242" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="212" y="320" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="104" y="374" width="142" height="42" rx="6" fill="#2C3136"/>
+      <rect x="112" y="386" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="144" y="386" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="182" y="386" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="216" y="386" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="274" y="4" width="142" height="62" rx="6" fill="#2C3136"/>
+      <rect x="282" y="12" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="282" y="40" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="320" y="12" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="320" y="40" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="352" y="12" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="352" y="40" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="384" y="12" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="384" y="40" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="274" y="94" width="142" height="112" rx="6" fill="#2C3136"/>
+      <rect x="282" y="102" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="282" y="180" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="320" y="102" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="320" y="180" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="358" y="102" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="358" y="180" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="274" y="234" width="142" height="112" rx="6" fill="#2C3136"/>
+      <rect x="282" y="242" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="282" y="320" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="320" y="242" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="320" y="320" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="358" y="242" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="358" y="320" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="274" y="374" width="142" height="42" rx="6" fill="#2C3136"/>
+      <circle cx="291.9" cy="390.6" r="8.2" fill="#2E4638"/>
+      <circle cx="301.7" cy="396.6" r="8.2" fill="#2E4638"/>
+      <circle cx="353.4" cy="400.8" r="8.7" fill="#2E4638"/>
+      <circle cx="298.2" cy="401.1" r="6.8" fill="#2E4638"/>
+      <circle cx="297.5" cy="405.4" r="8.3" fill="#2E4638"/>
+      <circle cx="359" cy="398.9" r="8.1" fill="#2E4638"/>
+      <circle cx="377.7" cy="398" r="9.7" fill="#2E4638"/>
+      <circle cx="328.7" cy="391.5" r="6.7" fill="#2E4638"/>
+      <circle cx="378" cy="386.5" r="7.2" fill="#2E4638"/>
+      <rect x="444" y="4" width="72" height="62" rx="6" fill="#2C3136"/>
+      <rect x="452" y="12" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="452" y="40" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="486" y="12" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="486" y="40" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="444" y="94" width="72" height="112" rx="6" fill="#2C3136"/>
+      <rect x="452" y="102" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="452" y="180" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="444" y="234" width="72" height="112" rx="6" fill="#2C3136"/>
+      <rect x="444" y="374" width="72" height="42" rx="6" fill="#2C3136"/>
+      <rect x="452" y="386" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="486" y="386" width="22" height="18" rx="2" fill="#3B4148"/>
+      <line x1="0" y1="80" x2="520" y2="80" stroke="#3A4047" stroke-width="1.5" stroke-dasharray="7 9"/>
+      <line x1="0" y1="220" x2="520" y2="220" stroke="#3A4047" stroke-width="1.5" stroke-dasharray="7 9"/>
+      <line x1="0" y1="360" x2="520" y2="360" stroke="#3A4047" stroke-width="1.5" stroke-dasharray="7 9"/>
+      <line x1="90" y1="0" x2="90" y2="420" stroke="#3A4047" stroke-width="1.5" stroke-dasharray="7 9"/>
+      <line x1="260" y1="0" x2="260" y2="420" stroke="#3A4047" stroke-width="1.5" stroke-dasharray="7 9"/>
+      <line x1="430" y1="0" x2="430" y2="420" stroke="#3A4047" stroke-width="1.5" stroke-dasharray="7 9"/>
+      <rect x="452" y="242" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="452" y="322" width="22" height="18" rx="2" fill="#3B4148"/>
+      <rect x="440" y="291" width="30" height="18" fill="#4A5058"/>
+      <rect x="470" y="276" width="40" height="48" rx="3" fill="#F7F7F4"/>
+      <path d="M470 300 H510" stroke="#C9CCC6" stroke-width="2"/>
+      <path d="M490 236c-6.6 0-12 5-12 11.5 0 8.4 12 20.5 12 20.5s12-12.1 12-20.5C502 241 496.6 236 490 236z" fill="#FFC23D"/>
+      <circle cx="490" cy="247.5" r="4.6" fill="#24282D"/>
+      <path id="route" d="M-24 80 H250 Q260 80 260 90 V210 Q260 220 270 220 H420 Q430 220 430 230 V290 Q430 300 440 300 H454" fill="none" stroke="#FFC23D" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <path id="trail" d="M-24 80 H250 Q260 80 260 90 V210 Q260 220 270 220 H420 Q430 220 430 230 V290 Q430 300 440 300 H454" fill="none" stroke="#FFC23D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="van" transform="translate(454 300)"><rect x="-15" y="-9" width="32" height="20" rx="4" fill="#000" opacity=".35"/><rect x="-16" y="-10" width="32" height="20" rx="4" fill="#FFC23D"/><rect x="7" y="-8" width="6" height="16" rx="2" fill="#24282D"/><rect x="-12" y="-6" width="15" height="12" rx="1.5" fill="#E8A800"/><line x1="-10" y1="-2" x2="1" y2="-2" stroke="#24282D" stroke-width="1.2"/><line x1="-10" y1="2" x2="1" y2="2" stroke="#24282D" stroke-width="1.2"/></g>
       </svg>
-      <span class="cap">Photo slot: owner's real driveway repair photo</span>
+      <div class="eta" id="eta" aria-hidden="true"><span class="dot"></span><span id="eta-text">Van on the way</span><b id="eta-min">38 min</b></div>
+      <div class="map-note">Most Austin addresses get a same-day visit</div>
     </div>
   </div>
-</header>
+</section>
 
-<div class="strip"><div class="wrap"><ul>
-  <li>Upfront pricing before any work</li>
-  <li>12-month parts &amp; labor warranty</li>
-  <li>Licensed &amp; insured</li>
+<div class="promise"><div class="wrap"><ul>
+  <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .6.2 1.1.6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8zM6.5 8A1.5 1.5 0 1 1 6.5 5a1.5 1.5 0 0 1 0 3z"/></svg>Price agreed before any work</li>
+  <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg>12-month parts and labor warranty</li>
+  <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.7 19 13.6 9.9c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>Licensed and insured</li>
 </ul></div></div>
 
-<section><div class="wrap">
-  <h2>What we fix at your home</h2>
-  <p class="muted">The jobs most people are told they need a shop for.</p>
-  <div class="cards">
-    <div class="card"><h3>Brakes</h3><p>Pads, rotors and brake fluid, with a test drive before we leave.</p><p class="price">From $180 per axle</p></div>
-    <div class="card"><h3>Battery &amp; starter</h3><p>Dead battery or slow crank? We test, replace and recycle the old one.</p><p class="price">From $120</p></div>
-    <div class="card"><h3>Check-engine diagnostics</h3><p>We scan, find the cause and explain it in plain English.</p><p class="price">$75, applied to the repair</p></div>
+<section id="prices">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What will it cost?</h2>
+      <p>Pick the problem. You see the usual price before anyone picks up a wrench, and we confirm it by text before we drive out.</p>
+    </div>
+    <div class="picker">
+      <div class="jobs" role="radiogroup" aria-label="Choose a repair">
+        <button class="job" role="radio" aria-checked="true" data-job="brakes">Brakes <small>squealing, grinding</small></button>
+        <button class="job" role="radio" aria-checked="false" data-job="battery">Battery or starter <small>won't start</small></button>
+        <button class="job" role="radio" aria-checked="false" data-job="engine">Check-engine light <small>light is on</small></button>
+        <button class="job" role="radio" aria-checked="false" data-job="oil">Oil and fluids <small>service due</small></button>
+      </div>
+      <div class="panel" aria-live="polite">
+        <h3 id="job-name">Brakes</h3>
+        <div class="price">
+          <span class="from" id="job-from">From</span>
+          <span class="odo" aria-hidden="true"><span class="cur">$</span><span class="slot" data-i="0"><span class="strip"></span></span><span class="slot" data-i="1"><span class="strip"></span></span><span class="slot" data-i="2"><span class="strip"></span></span></span>
+          <span class="sr" id="job-price-sr">$180</span>
+          <span class="unit" id="job-unit">per axle</span>
+        </div>
+        <p class="time"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="job-time">About 90 minutes in your driveway</span></p>
+        <ul class="incl" id="job-incl"></ul>
+        <a class="call" href="tel:+15125550142">Book this repair</a>
+      </div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section style="background:var(--sand)"><div class="wrap">
-  <h2>How it works</h2>
-  <p class="muted">Three steps, no shop visit.</p>
-  <ol class="steps">
-    <li><div><strong>Call or text us.</strong><br>Tell us the car and the problem. You get a quote in minutes.</div></li>
-    <li><div><strong>We come to you.</strong><br>Same-day arrival in most cases, with the parts on the van.</div></li>
-    <li><div><strong>You pay when it's fixed.</strong><br>Card, cash or Zelle. Warranty paperwork on the spot.</div></li>
-  </ol>
-</div></section>
-
-<section><div class="wrap">
-  <div class="quote">
-    <p>&ldquo;Brakes done in my driveway while I worked from home. Same price as quoted, zero surprises.&rdquo;</p>
-    <small>Sample testimonial for layout only. Replace with a real customer review.</small>
+<section class="steps-sec">
+  <div class="wrap">
+    <div class="sec-head"><h2>Three steps, no shop visit</h2></div>
+    <ol class="steps">
+      <li><span class="shield">1</span><div><h3>Call or text us</h3><p>Tell us the car and what it's doing. A photo helps. You get a price in minutes.</p></div></li>
+      <li><span class="shield">2</span><div><h3>We drive to you</h3><p>Same-day in most cases, with the parts already on the van.</p></div></li>
+      <li><span class="shield">3</span><div><h3>Pay when it's fixed</h3><p>Card, cash or Zelle. Warranty paperwork before we leave.</p></div></li>
+    </ol>
   </div>
-</div></section>
+</section>
 
-<section class="cta"><div class="wrap">
-  <h2>Ready when you are</h2>
-  <p>Tell us what's wrong. We'll tell you what it costs.</p>
-  <a class="call" href="tel:+15125550142">&#9742; (512) 555-0142</a>
-</div></section>
+<section>
+  <div class="wrap proof">
+    <div>
+      <blockquote>&ldquo;Brakes done in my driveway while I worked from home. Same price as the text quote, no surprises.&rdquo;</blockquote>
+      <span class="sample">Sample review for layout only. Replace with a real customer review.</span>
+    </div>
+    <div class="area">
+      <h3>Where we drive</h3>
+      <ul class="towns"><li>Austin</li><li>Round Rock</li><li>Cedar Park</li><li>Pflugerville</li><li>Georgetown</li><li>Buda</li><li>Kyle</li></ul>
+    </div>
+  </div>
+</section>
 
-<footer><div class="wrap">Ridgeline Mobile Mechanic &middot; Austin, TX &middot; Fictional business for a concept preview.</div></footer>
+<section class="final">
+  <div class="wrap">
+    <h2>Tell us what's wrong. We'll text you a price.</h2>
+    <div class="btns">
+      <a class="call" href="tel:+15125550142">Call (512) 555-0142</a>
+      <a class="ghost" href="sms:+15125550142">Send a text</a>
+    </div>
+  </div>
+</section>
+</main>
 
-<div class="sticky"><a class="call" href="tel:+15125550142">&#9742; Call (512) 555-0142</a></div>
+<footer><div class="wrap">Ridgeline Mobile Mechanic, Austin TX. Fictional business made for a website concept preview; prices and details are placeholders.</div></footer>
+
+<div class="sticky"><a class="call" href="tel:+15125550142">Call now</a><a class="ghost" href="sms:+15125550142">Text</a></div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Page-load moment: the van drives to the driveway */
+  var route = document.getElementById('route'), trail = document.getElementById('trail'), van = document.getElementById('van');
+  var eta = document.getElementById('eta'), etaMin = document.getElementById('eta-min'), etaText = document.getElementById('eta-text');
+  var L = route.getTotalLength();
+  trail.style.strokeDasharray = L; trail.style.strokeDashoffset = L;
+  function place(t){
+    var s = t * L, a = route.getPointAtLength(Math.max(0, s - 1)), b = route.getPointAtLength(Math.min(L, s + 1));
+    var p = route.getPointAtLength(s), ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    van.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
+    trail.style.strokeDashoffset = (L * (1 - t)).toFixed(1);
+  }
+  function arrive(){ eta.classList.add('arrived'); etaText.textContent = 'Parked in your driveway'; }
+  if (reduce) { place(1); arrive(); }
+  else {
+    place(0);
+    var dur = 3200, start = null;
+    var ease = function(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; };
+    setTimeout(function(){
+      requestAnimationFrame(function step(ts){
+        if (start === null) start = ts;
+        var t = Math.min(1, (ts - start) / dur), e = ease(t);
+        place(e);
+        etaMin.textContent = Math.max(1, Math.round(38 * (1 - e))) + ' min';
+        if (t < 1) requestAnimationFrame(step); else arrive();
+      });
+    }, 500);
+  }
+
+  /* 2. Price picker with odometer digits (motion only when the visitor picks) */
+  var jobs = {
+    brakes:  {name:'Brakes', from:'From', price:180, unit:'per axle', time:'About 90 minutes in your driveway',
+              incl:['Pads and rotors checked and replaced','Brake fluid topped up','Test drive before we leave']},
+    battery: {name:'Battery or starter', from:'From', price:120, unit:'battery installed', time:'About 45 minutes',
+              incl:['Battery and charging system tested','New battery fitted, old one recycled','Starter replaced if the battery is fine (from $260)']},
+    engine:  {name:'Check-engine light', from:'', price:75, unit:'credited to the repair', time:'About 30 minutes',
+              incl:['Full computer scan','The cause explained in plain English','A repair price before any work']},
+    oil:     {name:'Oil and fluids', from:'From', price:89, unit:'synthetic', time:'About 40 minutes',
+              incl:['Synthetic oil and filter','Coolant, washer and brake fluid topped up','Tire pressure set']}
+  };
+  var slots = document.querySelectorAll('.slot');
+  slots.forEach(function(s){ var st = s.querySelector('.strip'); for (var d = 0; d < 10; d++){ var sp = document.createElement('span'); sp.textContent = d; st.appendChild(sp);} });
+  var check = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6" fill="none" stroke="#E8A800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function show(key){
+    var j = jobs[key], digits = String(j.price).padStart(3, '0');
+    document.getElementById('job-name').textContent = j.name;
+    document.getElementById('job-from').textContent = j.from;
+    document.getElementById('job-unit').textContent = j.unit;
+    document.getElementById('job-time').textContent = j.time;
+    document.getElementById('job-price-sr').textContent = (j.from ? j.from + ' ' : '') + '$' + j.price + ' ' + j.unit;
+    document.getElementById('job-incl').innerHTML = j.incl.map(function(x){ return '<li>' + check + '<span>' + x + '</span></li>'; }).join('');
+    slots.forEach(function(s, i){
+      var d = +digits[i];
+      s.classList.toggle('off', i === 0 && j.price < 100);
+      s.querySelector('.strip').style.transform = 'translateY(' + (-d) + 'em)';
+    });
+  }
+  var btns = document.querySelectorAll('.job');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+      show(b.dataset.job);
+    });
+    b.addEventListener('keydown', function(e){
+      var list = Array.prototype.slice.call(btns), i = list.indexOf(b);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){ e.preventDefault(); list[(i+1)%list.length].focus(); list[(i+1)%list.length].click(); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ e.preventDefault(); list[(i+list.length-1)%list.length].focus(); list[(i+list.length-1)%list.length].click(); }
+    });
+  });
+  show('brakes');
+})();
+</script>
 </body>
 </html>
