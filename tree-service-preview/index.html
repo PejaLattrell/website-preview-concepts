@@ -139,7 +139,7 @@ footer{padding:26px 0 110px;font-size:14px;color:var(--muted);text-align:center}
   html:not(.force-motion) *{transition:none!important;scroll-behavior:auto!important}
 }
 </style>
-<script>if(/[?&]motion/.test(location.search))document.documentElement.classList.add('force-motion')</script>
+<script>if(/[?&]motion(=|&|$)/.test(location.search))document.documentElement.classList.add('force-motion')</script>
 </head>
 <body>
 <div class="notice">Concept preview for a fictional business. Sample project, not a live site.</div>
