@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgeline Mobile Mechanic | We Come to Your Driveway (concept preview)</title>
+<style>
+:root{--navy:#0f2238;--ink:#13202e;--orange:#ff6a1a;--orange-d:#d94e00;--sand:#f6f1ea;--line:#e4dccf}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.topbar{background:var(--navy);color:#fff;font-size:14px;padding:8px 0;text-align:center}
+.hero{background:var(--navy);color:#fff;padding:28px 0 0;overflow:hidden}
+.hero .wrap{display:grid;gap:22px}
+.badge{display:inline-block;background:rgba(255,255,255,.12);border-radius:99px;padding:5px 12px;font-size:14px}
+h1{font-size:clamp(32px,7vw,54px);line-height:1.08;margin:12px 0 10px;letter-spacing:-.02em}
+.lede{font-size:19px;color:#d6e0ea;margin:0 0 18px;max-width:34em}
+.call{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--orange);color:#fff;text-decoration:none;font-weight:800;font-size:21px;padding:18px 22px;border-radius:14px;box-shadow:0 8px 20px rgba(255,106,26,.35)}
+.call:hover{background:var(--orange-d)}
+.sub{font-size:14px;color:#aebccb;margin:10px 0 0}
+.photo{position:relative;border-radius:18px 18px 0 0;min-height:230px;background:linear-gradient(180deg,#27425f 0%,#3b5b7d 55%,#8a8f94 55%,#6f7478 100%)}
+.photo svg{position:absolute;inset:0;width:100%;height:100%}
+.photo .cap{position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:4px 9px;border-radius:6px}
+.strip{background:var(--sand);border-bottom:1px solid var(--line)}
+.strip ul{list-style:none;margin:0;padding:16px 0;display:grid;gap:8px;font-weight:600}
+.strip li:before{content:"\2713";color:var(--orange-d);margin-right:8px;font-weight:800}
+section{padding:44px 0}
+h2{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+.muted{color:#5a6877;margin:0 0 22px}
+.cards{display:grid;gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.card h3{margin:0 0 4px;font-size:19px}
+.card p{margin:0;color:#4a5866;font-size:16px}
+.price{font-weight:700;color:var(--orange-d);margin-top:8px!important}
+.steps{counter-reset:s;display:grid;gap:14px;padding:0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
+.steps li:before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.quote{background:var(--sand);border-radius:16px;padding:22px}
+.quote p{margin:0 0 8px;font-size:19px}
+.quote small{color:#5a6877}
+.cta{background:var(--navy);color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta .call{max-width:420px;margin:16px auto 0}
+footer{padding:22px 0 90px;font-size:14px;color:#5a6877;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;z-index:5}
+.sticky .call{font-size:19px;padding:14px}
+@media(min-width:760px){
+  .hero .wrap{grid-template-columns:1.05fr 1fr;align-items:end}
+  .photo{min-height:380px}
+  .strip ul{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .sticky{display:none}
+  footer{padding-bottom:28px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">Concept preview for a fictional business &middot; sample project, not a live site</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge">Mobile mechanic &middot; Austin, TX &amp; surrounding areas</span>
+      <h1>Your car fixed in your driveway. No tow, no waiting room.</h1>
+      <p class="lede">ASE-certified mechanic with a fully stocked van. Brakes, batteries, starters and more, done at home or at work, usually the same day.</p>
+      <a class="call" href="tel:+15125550142">&#9742; Call or text (512) 555-0142</a>
+      <p class="sub">Open 7 days, 7am to 8pm. Free quote in under 10 minutes.</p>
+    </div>
+    <div class="photo" role="img" aria-label="Mechanic replacing brake pads on a car in a driveway">
+      <svg viewBox="-30 0 460 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <rect x="-30" y="150" width="460" height="110" fill="#7b8085"/>
+        <rect x="-30" y="146" width="460" height="6" fill="#9aa0a6"/>
+        <g transform="translate(200 260) scale(.8) translate(-200 -260)"><path d="M40 168 q10-38 52-44 l62-8 q28-4 52 12 l40 6 q26 6 30 30 v14 h-250z" fill="#d94e00"/>
+        <path d="M110 124 l44-4 q18 2 30 16 h-84z" fill="#cfe6f5" opacity=".9"/>
+        <circle cx="105" cy="186" r="26" fill="#1b1f24"/><circle cx="105" cy="186" r="12" fill="#b9c0c7"/>
+        <circle cx="240" cy="186" r="26" fill="#1b1f24"/><circle cx="240" cy="186" r="12" fill="#b9c0c7"/>
+        <rect x="285" y="120" width="70" height="66" rx="6" fill="#f2f2f2"/>
+        <rect x="292" y="130" width="56" height="8" rx="3" fill="#ff6a1a"/>
+        <rect x="292" y="146" width="40" height="6" rx="3" fill="#cfd5db"/>
+        <circle cx="350" cy="206" r="14" fill="#1b1f24"/><circle cx="296" cy="206" r="14" fill="#1b1f24"/></g>
+      </svg>
+      <span class="cap">Photo slot: owner's real driveway repair photo</span>
+    </div>
+  </div>
+</header>
+
+<div class="strip"><div class="wrap"><ul>
+  <li>Upfront pricing before any work</li>
+  <li>12-month parts &amp; labor warranty</li>
+  <li>Licensed &amp; insured</li>
+</ul></div></div>
+
+<section><div class="wrap">
+  <h2>What we fix at your home</h2>
+  <p class="muted">The jobs most people are told they need a shop for.</p>
+  <div class="cards">
+    <div class="card"><h3>Brakes</h3><p>Pads, rotors and brake fluid, with a test drive before we leave.</p><p class="price">From $180 per axle</p></div>
+    <div class="card"><h3>Battery &amp; starter</h3><p>Dead battery or slow crank? We test, replace and recycle the old one.</p><p class="price">From $120</p></div>
+    <div class="card"><h3>Check-engine diagnostics</h3><p>We scan, find the cause and explain it in plain English.</p><p class="price">$75, applied to the repair</p></div>
+  </div>
+</div></section>
+
+<section style="background:var(--sand)"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="muted">Three steps, no shop visit.</p>
+  <ol class="steps">
+    <li><div><strong>Call or text us.</strong><br>Tell us the car and the problem. You get a quote in minutes.</div></li>
+    <li><div><strong>We come to you.</strong><br>Same-day arrival in most cases, with the parts on the van.</div></li>
+    <li><div><strong>You pay when it's fixed.</strong><br>Card, cash or Zelle. Warranty paperwork on the spot.</div></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <div class="quote">
+    <p>&ldquo;Brakes done in my driveway while I worked from home. Same price as quoted, zero surprises.&rdquo;</p>
+    <small>Sample testimonial for layout only. Replace with a real customer review.</small>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Ready when you are</h2>
+  <p>Tell us what's wrong. We'll tell you what it costs.</p>
+  <a class="call" href="tel:+15125550142">&#9742; (512) 555-0142</a>
+</div></section>
+
+<footer><div class="wrap">Ridgeline Mobile Mechanic &middot; Austin, TX &middot; Fictional business for a concept preview.</div></footer>
+
+<div class="sticky"><a class="call" href="tel:+15125550142">&#9742; Call (512) 555-0142</a></div>
+</body>
+</html>
